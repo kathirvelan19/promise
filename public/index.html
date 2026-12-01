@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Promise Wall</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#050a08;
+  --bg-elevated:#0b1410;
+  --surface:rgba(12, 22, 18, 0.78);
+  --surface-solid:#0c1612;
+  --ink:#f2f7f5;
+  --muted:#8fa39b;
+  --subtle:#5c7068;
+  --line:rgba(255, 255, 255, 0.1);
+  --line-mint:rgba(62, 242, 176, 0.32);
+  --accent:#3ef2b0;
+  --accent-hover:#5ef6be;
+  --accent-ink:#04140d;
+  --accent-soft:rgba(62, 242, 176, 0.1);
+  --danger:#ff6b7a;
+  --font:"Plus Jakarta Sans", Inter, system-ui, -apple-system, sans-serif;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html, body{min-height:100%}
+body{
+  margin:0;
+  background-color:var(--bg);
+  color:var(--ink);
+  font:400 15px/1.6 var(--font);
+  -webkit-font-smoothing:antialiased;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:24px 64px;
+  position:relative;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse 75% 48% at 62% 8%, rgba(20, 128, 86, 0.34), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 15% 78%, rgba(14, 92, 62, 0.2), transparent 72%),
+    linear-gradient(to right, rgba(62, 242, 176, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(62, 242, 176, 0.045) 1px, transparent 1px);
+  background-size:100% 100%, 100% 100%, 56px 56px, 56px 56px;
+  background-attachment:fixed;
+}
+.bg-motif{
+  position:fixed;
+  top:-40px;
+  right:max(-80px, calc(50% - 620px));
+  width:520px;
+  height:420px;
+  pointer-events:none;
+  z-index:0;
+  opacity:0.65;
+}
+.wrap{
+  position:relative;
+  z-index:1;
+  max-width:720px;
+  margin:0 auto;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:18px;
+  margin-bottom:32px;
+  border-bottom:1px solid var(--line);
+}
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  font:600 16px/1 var(--font);
+  letter-spacing:-0.02em;
+  color:var(--ink);
+}
+.brand-mark{
+  width:18px;
+  height:18px;
+  border-radius:999px;
+  border:2.5px solid var(--accent);
+  box-shadow:0 0 14px rgba(62, 242, 176, 0.45);
+  flex:none;
+}
+.phase-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font:500 12px/1 var(--font);
+  letter-spacing:0.02em;
+  color:var(--ink);
+  padding:7px 12px;
+  border-radius:8px;
+  background:rgba(255, 255, 255, 0.04);
+  border:1px solid var(--line);
+}
+.phase-pill::before{
+  content:"";
+  width:7px;
+  height:7px;
+  border-radius:999px;
+  background:var(--accent);
+  box-shadow:0 0 10px var(--accent);
+}
+header{
+  margin-bottom:24px;
+}
+h1{
+  font:500 clamp(2.2rem, 7vw, 3.25rem)/1.06 var(--font);
+  margin:0 0 14px;
+  letter-spacing:-0.03em;
+  text-wrap:balance;
+  color:var(--ink);
+}
+h1 .accent-word{
+  color:var(--accent);
+}
+.lede{
+  color:var(--muted);
+  margin:0 0 22px;
+  max-width:56ch;
+  font-size:15px;
+  line-height:1.65;
+}
+.clock{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  font:500 13px/1 var(--font);
+  letter-spacing:0.01em;
+  padding:8px 14px;
+  border-radius:8px;
+  background:var(--accent-soft);
+  border:1px solid var(--line-mint);
+  color:#8ff9d0;
+  margin:0 0 22px;
+  box-shadow:0 0 24px rgba(62, 242, 176, 0.08);
+}
+.clock::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:999px;
+  background:var(--accent);
+  box-shadow:0 0 8px var(--accent);
+}
+.card{
+  background:linear-gradient(180deg, rgba(16, 28, 23, 0.84) 0%, rgba(9, 16, 13, 0.92) 100%);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:26px;
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px rgba(0, 0, 0, 0.55);
+  min-width:0;
+}
+.field{margin-bottom:20px}
+.label{
+  display:block;
+  font:500 13px/1.3 var(--font);
+  color:#d0ddd7;
+  margin:0 0 8px;
+}
+input[type=text], textarea{
+  width:100%;
+  font:inherit;
+  color:var(--ink);
+  background:rgba(4, 9, 7, 0.72);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:11px 14px;
+  transition:border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+input[type=text]::placeholder, textarea::placeholder{
+  color:var(--subtle);
+}
+input[type=text]:hover, textarea:hover{
+  border-color:rgba(255, 255, 255, 0.22);
+}
+textarea{min-height:116px; resize:vertical}
+input:focus-visible, textarea:focus-visible, button:focus-visible{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(62, 242, 176, 0.16);
+}
+.row{display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:8px}
+button.btn{
+  font:600 14px/1 var(--font);
+  border-radius:8px;
+  padding:12px 20px;
+  cursor:pointer;
+  border:1px solid var(--accent);
+  background:var(--accent);
+  color:var(--accent-ink);
+  transition:background-color .18s ease, box-shadow .18s ease, transform .12s ease;
+}
+button.btn:hover{
+  background:var(--accent-hover);
+  box-shadow:0 0 24px rgba(62, 242, 176, 0.32);
+  transform:translateY(-1px);
+}
+button.btn:active{transform:translateY(0)}
+button:disabled{opacity:.5; cursor:default; transform:none; box-shadow:none}
+.msg{font-size:14px; color:var(--accent); margin:14px 0 0; min-height:1.5em}
+.msg.bad{color:var(--danger)}
+.note{font-size:13px; color:var(--muted); margin:6px 0 0}
+.wall{display:grid; gap:16px; margin-top:18px; grid-template-columns:1fr}
+@media (min-width:580px){ .wall{grid-template-columns:1fr 1fr} }
+.promise{
+  background:linear-gradient(180deg, rgba(16, 28, 23, 0.82) 0%, rgba(9, 16, 13, 0.9) 100%);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:20px;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 32px rgba(0, 0, 0, 0.4);
+  min-width:0;
+  transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.promise:hover{
+  border-color:var(--line-mint);
+  box-shadow:inset 0 1px 0 rgba(62, 242, 176, 0.12), 0 0 28px rgba(62, 242, 176, 0.1), 0 14px 36px rgba(0, 0, 0, 0.45);
+  transform:translateY(-2px);
+}
+.promise h3{
+  font:600 16px/1.3 var(--font);
+  color:var(--ink);
+  margin:0 0 10px;
+  overflow-wrap:anywhere;
+}
+.promise .text{
+  margin:0 0 10px;
+  color:#d9e5e0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.promise .tell{
+  margin:0;
+  padding-top:10px;
+  border-top:1px solid rgba(255, 255, 255, 0.07);
+  font-style:italic;
+  font-size:14px;
+  color:var(--muted);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.count{
+  display:inline-block;
+  font:500 12px/1 var(--font);
+  letter-spacing:0.04em;
+  text-transform:uppercase;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid var(--line-mint);
+  border-radius:6px;
+  padding:6px 10px;
+  margin:0 0 6px;
+}
+[hidden]{display:none!important}
+@media (max-width:480px){
+  .card{padding:20px}
+}
+</style>
+</head>
+<body>
+<svg class="bg-motif" viewBox="0 0 520 420" fill="none" aria-hidden="true">
+  <polygon points="150,70 290,70 320,150 180,150" stroke="rgba(62,242,176,0.28)" stroke-width="1" fill="rgba(62,242,176,0.04)"/>
+  <polygon points="185,162 325,162 355,242 215,242" stroke="rgba(255,255,255,0.12)" stroke-width="1" fill="rgba(255,255,255,0.015)"/>
+  <polygon points="220,254 360,254 390,334 250,334" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <polygon points="20,70 138,70 168,150 50,150" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <polyline points="320,150 470,150 390,334" stroke="rgba(62,242,176,0.12)" stroke-width="1"/>
+</svg>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Promise Wall</span>
+    </div>
+    <span class="phase-pill" id="phase-pill">Entries Open</span>
+  </div>
+
+  <header>
+    <h1>Make a <span class="accent-word">promise</span> to your future self</h1>
+  </header>
+
+  <!-- Open: now to 6 Dec 2026 (IST) -->
+  <section id="phase-open" hidden>
+    <p class="lede">Record a commitment and one note you want to hear next year. Entries close at the start of 7 December 2026 (IST). The wall opens on 7 December 2027.</p>
+    <p class="clock" id="clock"></p>
+    <form id="form" class="card" novalidate>
+      <div class="field">
+        <label class="label" for="name">Your name</label>
+        <input type="text" id="name" maxlength="80" autocomplete="name" placeholder="Your name">
+      </div>
+      <div class="field">
+        <label class="label" for="text">Your promise</label>
+        <textarea id="text" maxlength="2000" placeholder="I promise that..."></textarea>
+      </div>
+      <div class="field">
+        <label class="label" for="message">One thing I want to tell myself</label>
+        <textarea id="message" maxlength="1000" placeholder="Dear me, next year..."></textarea>
+      </div>
+      <div class="row">
+        <button type="submit" class="btn" id="submit">Save my entry</button>
+      </div>
+      <p class="msg" id="form-msg" role="status"></p>
+      <p class="note">Saving again from this browser updates your entry.</p>
+    </form>
+  </section>
+
+  <!-- Closed: 7 Dec 2026 to 6 Dec 2027 (IST) -->
+  <section id="phase-closed" hidden>
+    <div class="card">
+      <p class="clock" id="closed-clock"></p>
+      <p class="lede" style="margin-bottom:0">Entries are sealed. The wall opens on 7 December 2027 (IST).</p>
+    </div>
+  </section>
+
+  <!-- Reveal: from 7 Dec 2027 (IST) -->
+  <section id="phase-reveal" hidden>
+    <p class="lede">Every entry, newest first.</p>
+    <p class="count" id="count"></p>
+    <div class="wall" id="wall"></div>
+    <p class="msg" id="wall-msg" role="status"></p>
+  </section>
+</div>
+
+<script>
+const OPEN_UNTIL = new Date("2026-12-07T00:00:00+05:30");
+const REVEAL_AT  = new Date("2027-12-07T00:00:00+05:30");
+const ID_KEY     = "promise-wall-id";
+const DAY = 86400000;
+const $ = id => document.getElementById(id);
+
+function phase(){
+  const t = Date.now();
+  return t < OPEN_UNTIL ? "open" : (t < REVEAL_AT ? "closed" : "reveal");
+}
+
+/* One id per browser, so saving again updates the same row. */
+function viewerId(){
+  try {
+    let id = localStorage.getItem(ID_KEY);
+    if (!id) {
+      id = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2))
+        .replace(/[^A-Za-z0-9_-]/g, "");
+      localStorage.setItem(ID_KEY, id);
+    }
+    return id;
+  } catch (_) {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2);
+  }
+}
+
+function tickClock(){
+  const ph = phase();
+  const target = ph === "open" ? OPEN_UNTIL : REVEAL_AT;
+  const days = Math.max(0, Math.ceil((target - Date.now()) / DAY));
+  const word = days === 1 ? "day" : "days";
+  if (ph === "open") {
+    $("clock").textContent = days + " " + word + " left to add an entry";
+  } else if (ph === "closed") {
+    $("closed-clock").textContent = days + " " + word + " until the wall opens";
+  }
+}
+
+async function loadWall(){
+  const msg = $("wall-msg");
+  if (location.protocol === "file:") {
+    msg.classList.add("bad");
+    msg.textContent = "Open this page from http://localhost:3000 (run npm start) or your deployed URL — API requests are blocked on file:// pages.";
+    return;
+  }
+  try {
+    const r = await fetch("/api/entries");
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.error || "Could not load the wall.");
+    const wall = $("wall");
+    wall.textContent = "";
+    $("count").textContent = j.entries.length + (j.entries.length === 1 ? " entry" : " entries");
+    for (const it of j.entries) {
+      const card = document.createElement("article");
+      card.className = "promise";
+      const h = document.createElement("h3");
+      h.textContent = it.name;
+      card.append(h);
+      if (it.promise) {
+        const p = document.createElement("p");
+        p.className = "text";
+        p.textContent = it.promise;
+        card.append(p);
+      }
+      if (it.message) {
+        const m = document.createElement("p");
+        m.className = "tell";
+        m.textContent = it.message;
+        card.append(m);
+      }
+      wall.append(card);
+    }
+  } catch (err) {
+    msg.classList.add("bad");
+    msg.textContent = err.message || "Could not load the wall. Try again later.";
+  }
+}
+
+/* A small confetti burst on save. Skipped when motion is reduced. */
+function burst(){
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("canvas");
+  c.style.cssText = "position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50";
+  c.width = innerWidth; c.height = innerHeight;
+  document.body.append(c);
+  const ctx = c.getContext("2d");
+  const cols = ["#3ef2b0", "#19b37a", "#9ffce0", "#f2f7f5"];
+  const ps = Array.from({ length: 120 }, () => ({
+    x: innerWidth / 2, y: innerHeight / 3,
+    vx: (Math.random() - 0.5) * 12, vy: -Math.random() * 12 - 4,
+    r: Math.random() * 6 + 3, col: cols[(Math.random() * 4) | 0]
+  }));
+  let f = 0;
+  (function tick(){
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (const p of ps) {
+      p.vy += 0.35; p.x += p.vx; p.y += p.vy;
+      ctx.fillStyle = p.col;
+      ctx.fillRect(p.x, p.y, p.r, p.r * 0.6);
+    }
+    if (++f < 110) requestAnimationFrame(tick); else c.remove();
+  })();
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("form-msg");
+  msg.classList.remove("bad");
+  if (phase() !== "open") { msg.textContent = "Entries are closed."; msg.classList.add("bad"); return; }
+  if (location.protocol === "file:") {
+    msg.textContent = "Open this page from http://localhost:3000 (run npm start) or your deployed URL — saving is blocked on file:// pages.";
+    msg.classList.add("bad"); return;
+  }
+
+  const name = $("name").value.trim();
+  const promise = $("text").value.trim();
+  const message = $("message").value.trim();
+  if (!name || (!promise && !message)) {
+    msg.textContent = "Add your name, and at least a promise or a message.";
+    msg.classList.add("bad"); return;
+  }
+
+  $("submit").disabled = true;
+  msg.textContent = "Saving...";
+  try {
+    const r = await fetch("/api/submit", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: viewerId(), name, promise, message })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || "Could not save. Try again.");
+    msg.textContent = j.updated ? "Updated. Your entry has been changed." : "Saved. Thank you.";
+    burst();
+  } catch (err) {
+    msg.classList.add("bad");
+    msg.textContent = err.message || "Could not save. Try again.";
+  } finally {
+    $("submit").disabled = false;
+  }
+});
+
+function boot(){
+  const ph = phase();
+  $("phase-open").hidden   = ph !== "open";
+  $("phase-closed").hidden = ph !== "closed";
+  $("phase-reveal").hidden = ph !== "reveal";
+  $("phase-pill").textContent = ph === "open" ? "Entries Open" : (ph === "closed" ? "Sealed Until 2027" : "Wall Open");
+  tickClock();
+  setInterval(tickClock, 60000);
+  if (ph === "reveal") loadWall();
+}
+boot();
+</script>
+</body>
+</html>
