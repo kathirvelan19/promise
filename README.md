@@ -9,7 +9,7 @@ Entries are saved to the Google Sheet "PROMISE" (tab "Sheet1"):
 | C: promise | |
 | D: message | "One thing I want to tell myself" |
 | E: updated_at | ISO time of the last save |
-| F: email | Optional email address (kept private) |
+| F: email | Email address (kept private) |
 
 Row 1 is the header. Do not delete it.
 

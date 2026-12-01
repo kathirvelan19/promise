@@ -299,8 +299,8 @@ button:disabled{opacity:.5; cursor:default; transform:none; box-shadow:none}
         <input type="text" id="name" maxlength="80" autocomplete="name" placeholder="Your name">
       </div>
       <div class="field">
-        <label class="label" for="email">Email address <span style="color:var(--muted);font-weight:400">(optional)</span></label>
-        <input type="email" id="email" maxlength="120" autocomplete="email" placeholder="you@example.com">
+        <label class="label" for="email">Email address</label>
+        <input type="email" id="email" maxlength="120" autocomplete="email" placeholder="you@example.com" required>
       </div>
       <div class="field">
         <label class="label" for="text">Your promise</label>
@@ -454,11 +454,11 @@ $("form").addEventListener("submit", async e => {
   const email = $("email").value.trim();
   const promise = $("text").value.trim();
   const message = $("message").value.trim();
-  if (!name || (!promise && !message)) {
-    msg.textContent = "Add your name, and at least a promise or a message.";
+  if (!name || !email || (!promise && !message)) {
+    msg.textContent = "Add your name, email address, and at least a promise or a message.";
     msg.classList.add("bad"); return;
   }
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     msg.textContent = "Enter a valid email address.";
     msg.classList.add("bad"); return;
   }

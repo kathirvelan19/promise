@@ -34,8 +34,9 @@ module.exports = async (req, res) => {
 
   if (!ID_RE.test(id)) return res.status(400).json({ error: "Could not save. Reload the page and try again." });
   if (!name) return res.status(400).json({ error: "Add your name." });
+  if (!email) return res.status(400).json({ error: "Add your email address." });
+  if (!EMAIL_RE.test(email)) return res.status(400).json({ error: "Enter a valid email address." });
   if (!promise && !message) return res.status(400).json({ error: "Add a promise or a message." });
-  if (email && !EMAIL_RE.test(email)) return res.status(400).json({ error: "Enter a valid email address." });
 
   try {
     const api = createSheetsClient("https://www.googleapis.com/auth/spreadsheets");
