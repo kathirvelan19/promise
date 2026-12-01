@@ -1,13 +1,13 @@
 // Vercel serverless function: GET /api/entries
-// Returns the wall only from 7 December 2027 (IST). Ids are never returned.
+// Returns the wall only from 31 December 2027 (IST). Ids and emails are never returned.
 const { SHEET_NAME, getSpreadsheetId, createSheetsClient, withRetry } = require("./_sheets");
 
-const REVEAL_AT = new Date("2027-12-07T00:00:00+05:30");
+const REVEAL_AT = new Date("2027-12-31T00:00:00+05:30");
 
 module.exports = async (req, res) => {
   if (req.method !== "GET") return res.status(405).json({ error: "GET only." });
   if (Date.now() < REVEAL_AT.getTime()) {
-    return res.status(403).json({ error: "The wall opens on 7 December 2027." });
+    return res.status(403).json({ error: "The wall opens on 31 December 2027." });
   }
 
   try {

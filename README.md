@@ -9,10 +9,11 @@ Entries are saved to the Google Sheet "PROMISE" (tab "Sheet1"):
 | C: promise | |
 | D: message | "One thing I want to tell myself" |
 | E: updated_at | ISO time of the last save |
+| F: email | Optional email address (kept private) |
 
 Row 1 is the header. Do not delete it.
 
-Dates (India time): entries close at the start of 7 December 2026. The wall opens on 7 December 2027. Both the page and the server check these.
+Dates (India time): entries stay open through 31 December 2026. The wall opens on 31 December 2027. Both the page and the server check these.
 
 ## 1. Google service account (once)
 
@@ -33,8 +34,8 @@ Dates (India time): entries close at the start of 7 December 2026. The wall open
 
 ## 3. Test
 
-- Before 7 Dec 2026: submit an entry. A new row should appear in the sheet. Submit again from the same browser: the row should update, not duplicate.
-- To check the wall, you need the date to be on or after 7 Dec 2027, or temporarily change `REVEAL_AT` in `api/entries.js` and `public/index.html`.
+- Before 1 Jan 2027: submit an entry. A new row should appear in the sheet. Submit again from the same browser: the row should update, not duplicate.
+- To check the wall, you need the date to be on or after 31 Dec 2027, or temporarily change `REVEAL_AT` in `api/entries.js` and `public/index.html`.
 
 ## Notes
 

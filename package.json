@@ -2,7 +2,7 @@
   "name": "promise-wall",
   "private": true,
   "version": "1.0.0",
-  "description": "Promise Wall: entries go to a Google Sheet; the wall opens 7 December 2027",
+  "description": "Promise Wall: entries go to a Google Sheet; the wall opens 31 December 2027",
   "scripts": {
     "start": "node server.js"
   },
