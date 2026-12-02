@@ -85,6 +85,7 @@ const server = http.createServer(async (req, res) => {
   const mime = ext === ".html" ? "text/html; charset=utf-8"
     : ext === ".js" ? "application/javascript; charset=utf-8"
     : ext === ".css" ? "text/css; charset=utf-8"
+    : ext === ".txt" ? "text/plain; charset=utf-8"
     : "application/octet-stream";
   res.setHeader("Content-Type", mime);
   fs.createReadStream(target).pipe(res);

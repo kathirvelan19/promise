@@ -42,3 +42,4 @@ Dates (India time): entries stay open through 31 December 2026. The wall opens o
 - The id lives in each visitor's browser. Using a different browser or device creates a new row.
 - Anyone with the page link can submit. Add rate limiting or a password if spam becomes a problem.
 - Anyone with the sheet link can read it. The sheet is set to "anyone with the link can view", so the entries are visible there before 2027. Change that sharing setting if you want them private.
+- Google AdSense authorization lives in `public/ads.txt` (served at `/ads.txt`). Update the `pub-...` publisher ID in `public/ads.txt` if your AdSense account changes.
